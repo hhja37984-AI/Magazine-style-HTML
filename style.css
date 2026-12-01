@@ -1,3 +1,6 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap');
+
 :root {
     --section-bg: #8A817C;
     --section-text: #CAD2C5;
@@ -24,11 +27,15 @@
     margin: 24px auto 48px;
   }
 
-  .top { margin-bottom: 18px; }
+  .top { margin-bottom: 18px; 
+      align-content: center;
+  }
 
-  h1 {
-    margin: 0 0 6px;
-    font-size: 1.45rem;
+  .title {
+      font-family: "Petit Formal Script", cursive;
+    margin: auto 0;
+      font-weight: 700;
+    font-size: 3rem;
   }
 
   .desc {
@@ -587,4 +594,3 @@
 
     .type-select { width: 100%; }
   }
-
