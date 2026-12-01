@@ -501,31 +501,6 @@
     line-height: 1.5;
   }
 
-  .decoration-guide {
-    margin-top: 14px;
-    border: 1px solid #ddd7d1;
-    border-radius: 10px;
-    background: #f8f6f3;
-    padding: 12px;
-  }
-
-  .decoration-guide h3 {
-    margin: 0 0 7px;
-    font-size: .9rem;
-  }
-
-  .decoration-guide code {
-    display: inline-block;
-    margin: 2px 3px 2px 0;
-    border: 1px solid #d8d1ca;
-    border-radius: 999px;
-    background: #fff;
-    padding: 3px 7px;
-    color: #504943;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .73rem;
-  }
-
   .preview-wrap {
     background: #e9e6e2;
     border-radius: 10px;
@@ -605,3 +580,53 @@
 .palette-btn { min-width: 0; max-width: 100%; }
 .palette-swatches { flex-wrap: wrap; }
 .font-setting select { min-width: 0; width: 100%; }
+
+/* Paper & Type — right-side settings drawer */
+.settings-drawer {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, calc(100% - 44px));
+  padding: 18px 14px max(18px, env(safe-area-inset-bottom));
+  background: var(--ui-card);
+  border-left: 1px solid var(--ui-border);
+  box-shadow: -8px 0 24px rgba(45,41,38,.10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility .22s;
+}
+.settings-drawer.is-open { transform: translateX(0); visibility: visible; }
+.settings-drawer .settings-grid { grid-template-columns: minmax(0, 1fr); }
+.settings-handle {
+  position: fixed;
+  z-index: 31;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 34px;
+  padding: 10px 5px;
+  border: 1px solid var(--ui-border);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--ui-card);
+  transition: right .22s ease;
+}
+.settings-handle[aria-expanded="true"] { right: min(440px, calc(100% - 44px)); }
+.settings-handle > span:first-child { font-size: 22px; line-height: 1; }
+.settings-handle-text { writing-mode: vertical-rl; font-size: 12px; }
+.settings-drawer .render-option-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.settings-drawer .render-option-row select { min-width: 0; width: 100%; }
+@media (max-width: 520px) {
+  .settings-drawer { padding: 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-drawer, .settings-handle { transition: none; }
+}
