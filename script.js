@@ -6,9 +6,8 @@
   const countLabel = document.getElementById('countLabel');
 
   const paletteBar = document.getElementById('paletteBar');
-  const widthRange = document.getElementById('widthRange');
   const widthNumber = document.getElementById('widthNumber');
-  const alignSelect = document.getElementById('alignSelect');
+  const alignmentInputs = document.querySelectorAll('input[name="outputAlignment"]');
   const toggleDoubleQuote = document.getElementById('toggleDoubleQuote');
   const toggleSingleQuote = document.getElementById('toggleSingleQuote');
   const toggleBlockQuote = document.getElementById('toggleBlockQuote');
@@ -25,9 +24,7 @@
   const bodyFontCustomRow = document.getElementById('bodyFontCustomRow');
 
   const toggleDropCap = document.getElementById('toggleDropCap');
-  const bodyFontSizeRange = document.getElementById('bodyFontSizeRange');
   const bodyFontSizeNumber = document.getElementById('bodyFontSizeNumber');
-  const bodyLineHeightRange = document.getElementById('bodyLineHeightRange');
   const bodyLineHeightNumber = document.getElementById('bodyLineHeightNumber');
 
   const paletteName = document.getElementById('paletteName');
@@ -143,9 +140,7 @@
   function syncTypographyControls() {
     toggleDropCap.checked = !!typographyOptions.dropCap;
     document.getElementById("toggleMiddleDropCap").checked = !!typographyOptions.middleDropCap;
-    bodyFontSizeRange.value = typographyOptions.bodyFontSize;
     bodyFontSizeNumber.value = typographyOptions.bodyFontSize;
-    bodyLineHeightRange.value = typographyOptions.bodyLineHeight;
     bodyLineHeightNumber.value = typographyOptions.bodyLineHeight;
   }
 
@@ -2188,26 +2183,22 @@ ${fragment}
   function setOutputWidth(value) {
     outputWidth = Math.max(320, Math.min(1000, Number(value) || 720));
     outputWidth = Math.round(outputWidth / 10) * 10;
-    widthRange.value = outputWidth;
     widthNumber.value = outputWidth;
     localStorage.setItem(STORAGE_WIDTH, String(outputWidth));
     renderAll();
   }
 
-  widthRange.addEventListener('input', e => {
-    setOutputWidth(e.target.value);
-  });
 
   widthNumber.addEventListener('change', e => {
     setOutputWidth(e.target.value);
   });
 
-  alignSelect.addEventListener('change', e => {
+  alignmentInputs.forEach(input => input.addEventListener('change', e => {
     const value = e.target.value;
     outputAlignment = ['left', 'center', 'right'].includes(value) ? value : 'center';
     localStorage.setItem(STORAGE_ALIGNMENT, outputAlignment);
     renderAll();
-  });
+  }));
 
   function saveRenderOptions() {
     try {
@@ -2291,7 +2282,6 @@ ${fragment}
       clampNumber(value, 12, 28, 16) * 10
     ) / 10;
 
-    bodyFontSizeRange.value = typographyOptions.bodyFontSize;
     bodyFontSizeNumber.value = typographyOptions.bodyFontSize;
     saveTypographyOptions();
     renderAll();
@@ -2302,15 +2292,12 @@ ${fragment}
       clampNumber(value, 1.2, 2.4, 1.85) * 20
     ) / 20;
 
-    bodyLineHeightRange.value = typographyOptions.bodyLineHeight;
     bodyLineHeightNumber.value = typographyOptions.bodyLineHeight;
     saveTypographyOptions();
     renderAll();
   }
 
-  bodyFontSizeRange.addEventListener('input', e => setBodyFontSize(e.target.value));
   bodyFontSizeNumber.addEventListener('change', e => setBodyFontSize(e.target.value));
-  bodyLineHeightRange.addEventListener('input', e => setBodyLineHeight(e.target.value));
   bodyLineHeightNumber.addEventListener('change', e => setBodyLineHeight(e.target.value));
 
   document.getElementById('addPresetBtn').addEventListener('click', addPreset);
@@ -2388,9 +2375,8 @@ ${fragment}
     }
   } catch {}
 
-  widthRange.value = outputWidth;
   widthNumber.value = outputWidth;
-  alignSelect.value = outputAlignment;
+  alignmentInputs.forEach(input => { input.checked = input.value === outputAlignment; });
   syncRenderOptionControls();
   syncFontControls();
   syncTypographyControls();
