@@ -2377,6 +2377,21 @@ ${fragment}
     }
   } catch {}
 
+  const settingsDrawer = document.getElementById('settingsDrawer');
+  const settingsHandle = document.getElementById('settingsHandle');
+  function setSettingsOpen(open) {
+    if (!open && settingsDrawer.contains(document.activeElement)) settingsHandle.focus();
+    settingsDrawer.classList.toggle('is-open', open);
+    settingsDrawer.inert = !open;
+    settingsHandle.setAttribute('aria-expanded', String(open));
+    settingsHandle.setAttribute('aria-label', 'Paper & Type 설정 ' + (open ? '닫기' : '열기'));
+    settingsHandle.firstElementChild.textContent = open ? '›' : '‹';
+  }
+  settingsHandle.addEventListener('click', () => setSettingsOpen(settingsHandle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && settingsHandle.getAttribute('aria-expanded') === 'true') setSettingsOpen(false);
+  });
+
   widthNumber.value = outputWidth;
   alignmentInputs.forEach(input => { input.checked = input.value === outputAlignment; });
   syncRenderOptionControls();
