@@ -593,3 +593,10 @@
 
     .type-select { width: 100%; }
   }
+
+/* Settings layout */
+.custom-palette { margin-top: 18px; }
+.alignment-radio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.alignment-radio label { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 8px 4px; min-height: 36px; border: 1px solid var(--ui-border); border-radius: 8px; background: #fff; cursor: pointer; }
+.alignment-radio input { width: auto; margin: 0; accent-color: var(--section-bg); }
+.alignment-radio label:has(input:checked) { border-color: #8A817C; background: #ece8e4; }
