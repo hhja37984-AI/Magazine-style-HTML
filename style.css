@@ -598,5 +598,10 @@
 .custom-palette { margin-top: 18px; }
 .alignment-radio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .alignment-radio label { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 8px 4px; min-height: 36px; border: 1px solid var(--ui-border); border-radius: 8px; background: #fff; cursor: pointer; }
-.alignment-radio input { width: auto; margin: 0; accent-color: var(--section-bg); }
+.alignment-radio input { width: 16px; height: 16px; padding: 0; margin: 0; flex: 0 0 16px; accent-color: var(--section-bg); }
 .alignment-radio label:has(input:checked) { border-color: #8A817C; background: #ece8e4; }
+
+/* Keep palette swatches within narrow settings panels. */
+.palette-btn { min-width: 0; max-width: 100%; }
+.palette-swatches { flex-wrap: wrap; }
+.font-setting select { min-width: 0; width: 100%; }
