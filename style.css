@@ -336,9 +336,7 @@
   .panel {
     min-width: 0;
     background: var(--ui-card);
-    border: 1px solid var(--ui-border);
-    border-radius: 12px;
-    padding: 14px;
+    padding: 10px;
   }
 
   .panel-title {
@@ -370,7 +368,7 @@
 
   .group {
     border: 1px solid #cbc5bf;
-    border-radius: 12px;
+    border-radius: 6px;
     background: #f1eeea;
     padding: 9px;
   }
