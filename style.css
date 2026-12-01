@@ -335,7 +335,7 @@
 
   .panel {
     min-width: 0;
-    background: var(--ui-card);
+    background: transparent;
     padding: 10px;
   }
 
