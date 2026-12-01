@@ -24,6 +24,7 @@
   const bodyFontCustomRow = document.getElementById('bodyFontCustomRow');
 
   const toggleDropCap = document.getElementById('toggleDropCap');
+  const toggleMiddleDropCap = document.getElementById('toggleMiddleDropCap');
   const bodyFontSizeNumber = document.getElementById('bodyFontSizeNumber');
   const bodyLineHeightNumber = document.getElementById('bodyLineHeightNumber');
 
@@ -139,7 +140,7 @@
 
   function syncTypographyControls() {
     toggleDropCap.checked = !!typographyOptions.dropCap;
-    document.getElementById("toggleMiddleDropCap").checked = !!typographyOptions.middleDropCap;
+    toggleMiddleDropCap.checked = !!typographyOptions.middleDropCap;
     bodyFontSizeNumber.value = typographyOptions.bodyFontSize;
     bodyLineHeightNumber.value = typographyOptions.bodyLineHeight;
   }
@@ -2184,7 +2185,7 @@ ${fragment}
     outputWidth = Math.max(320, Math.min(1000, Number(value) || 720));
     outputWidth = Math.round(outputWidth / 10) * 10;
     widthNumber.value = outputWidth;
-    localStorage.setItem(STORAGE_WIDTH, String(outputWidth));
+    try { localStorage.setItem(STORAGE_WIDTH, String(outputWidth)); } catch {}
     renderAll();
   }
 
@@ -2194,9 +2195,10 @@ ${fragment}
   });
 
   alignmentInputs.forEach(input => input.addEventListener('change', e => {
+    if (!e.target.checked) return;
     const value = e.target.value;
     outputAlignment = ['left', 'center', 'right'].includes(value) ? value : 'center';
-    localStorage.setItem(STORAGE_ALIGNMENT, outputAlignment);
+    try { localStorage.setItem(STORAGE_ALIGNMENT, outputAlignment); } catch {}
     renderAll();
   }));
 
@@ -2271,7 +2273,7 @@ ${fragment}
     renderAll();
   });
 
-  document.getElementById("toggleMiddleDropCap").addEventListener("change", e => {
+  toggleMiddleDropCap.addEventListener("change", e => {
     typographyOptions.middleDropCap = e.target.checked;
     saveTypographyOptions();
     renderAll();
@@ -2388,6 +2390,6 @@ ${fragment}
   renderAll();
   if (document.fonts) {
     document.fonts.ready.then(renderAll);
-    document.fonts.addEventListener('loadingdone', renderAll);
+    document.fonts.addEventListener?.('loadingdone', renderAll);
   }
 })();
