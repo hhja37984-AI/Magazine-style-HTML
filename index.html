@@ -19,128 +19,8 @@
       <div class="settings-subpanel">
         <h3>색상</h3>
         <div class="palette-bar" id="paletteBar"></div>
-      <h3>지면 설정</h3>
-        <div class="width-row">
-          <div>
-            <span class="field-label">최대 지면 폭 (px)</span>
-          </div>
-          <input id="widthNumber" type="number" min="320" max="1000" step="10" value="720" aria-label="최대 지면 폭 px">
-        </div>
-
-        <div style="margin-top: 12px;">
-          <label class="field-label" for="alignSelect">지면 정렬</label>
-          <select id="alignSelect" style="width: 100%;">
-            <option value="left">왼쪽</option>
-            <option value="center" selected>가운데</option>
-            <option value="right">오른쪽</option>
-          </select>
-        </div>
-
-        <div style="margin-top: 14px;">
-      <h3>글꼴</h3>
-          <div class="font-settings-grid">
-            <div class="font-setting">
-              <label class="field-label" for="titleFontSelect">제목</label>
-              <select id="titleFontSelect">
-                <option value="default" selected>기본</option>
-                <option value="notoSerif">Noto Serif KR</option>
-                <option value="nanumMyeongjo">나눔명조</option>
-                <option value="notoSans">Noto Sans KR</option>
-                <option value="nanumGothic">나눔고딕</option>
-                <option value="mono">모노스페이스</option>
-                <option value="custom">직접 입력</option>
-              </select>
-              <div class="font-custom-row" id="titleFontCustomRow">
-                <input id="titleFontCustom" type="text" placeholder="'Noto Serif KR', 'Nanum Myeongjo', serif">
-              </div>
-            </div>
-
-            <div class="font-setting">
-              <label class="field-label" for="bodyFontSelect">본문</label>
-              <select id="bodyFontSelect">
-                <option value="default" selected>기본</option>
-                <option value="notoSerif">Noto Serif KR</option>
-                <option value="nanumMyeongjo">나눔명조</option>
-                <option value="notoSans">Noto Sans KR</option>
-                <option value="nanumGothic">나눔고딕</option>
-                <option value="mono">모노스페이스</option>
-                <option value="custom">직접 입력</option>
-              </select>
-              <div class="font-custom-row" id="bodyFontCustomRow">
-                <input id="bodyFontCustom" type="text" placeholder="'Noto Serif KR', 'Nanum Myeongjo', serif">
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="typography-row">
-              <div>
-                <label class="field-label" for="bodyFontSizeRange">본문 글자 크기 (px)</label>
-              </div>
-              <input id="bodyFontSizeNumber" type="number" min="12" max="28" step="0.1" value="16" aria-label="본문 글자 크기 px">
-            </div>
-
-            <div class="typography-row">
-              <div>
-                <label class="field-label" for="bodyLineHeightRange">본문 줄 간격</label>
-              </div>
-              <input id="bodyLineHeightNumber" type="number" min="1.2" max="2.4" step="0.05" value="1.85" aria-label="본문 줄 간격">
-            </div>
-          </div>
-        </div>
-        <div style="margin-top: 14px;">
-          <span class="field-label">본문 타이포그래피</span>
-
-          <div class="typography-settings">
-            <label class="dropcap-row">
-              <input type="checkbox" id="toggleDropCap">
-              <span>첫 문단 드롭캡 (반응형)</span>
-            </label>
-
-            <label class="dropcap-row"><input type="checkbox" id="toggleMiddleDropCap"><span>중분류 아래에도 드롭캡 (본문 드롭캡 ON일 때)</span></label>
-
-    
-
-        <div style="margin-top: 14px;">
-      <h3>본문 디자인</h3>
-          <div class="render-options">
-            <div class="render-option-row">
-              <label class="render-option"><input type="checkbox" id="toggleDoubleQuote" checked><span>큰따옴표</span></label>
-              <select id="doubleQuoteStyleSelect" aria-label="큰따옴표 스타일">
-                <option value="flat" selected>플랫 스트립</option>
-                <option value="marker">형광펜 스트립</option>
-                <option value="paper">종이 조각</option>
-              </select>
-            </div>
-
-            <div class="render-option-row">
-              <label class="render-option"><input type="checkbox" id="toggleSingleQuote" checked><span>작은따옴표</span></label>
-              <select id="singleQuoteStyleSelect" aria-label="작은따옴표 스타일">
-                <option value="flat" selected>플랫 스트립</option>
-                <option value="marker">형광펜 스트립</option>
-                <option value="paper">종이 조각</option>
-              </select>
-            </div>
-
-            <div class="render-option-row">
-              <label class="render-option"><input type="checkbox" id="toggleBlockQuote" checked><span>인용 블럭 (&gt;)</span></label>
-              <div style="color:#756e68;font-size:.78rem;">좌측 포인트 스타일(C)</div>
-            </div>
-
-            <div class="render-option-row">
-              <label class="render-option"><input type="checkbox" id="toggleUnorderedList" checked><span>순서 없는 리스트</span></label>
-              <div style="color:#756e68;font-size:.78rem;">Markdown 리스트</div>
-            </div>
-
-            <div class="render-option-row">
-              <label class="render-option"><input type="checkbox" id="toggleOrderedList" checked><span>순서 있는 리스트</span></label>
-              <div style="color:#756e68;font-size:.78rem;">Markdown 리스트</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="settings-subpanel">
-        <h3>사용자 정의 팔레트</h3>
+        <div class="custom-palette">
+          <h3>사용자 정의 팔레트</h3>
 
         <div class="color-grid">
           <div class="color-field"><label>대분류 배경</label><div class="color-row"><input type="color" data-color-picker="sectionBg"><input type="text" data-color-text="sectionBg" maxlength="7"></div></div>
@@ -185,6 +65,123 @@
           <select id="savedPaletteSelect" aria-label="저장된 팔레트"><option value="">저장된 팔레트 없음</option></select>
           <button type="button" id="loadPaletteBtn">불러오기</button>
           <button type="button" id="deletePaletteBtn" class="danger">삭제</button>
+        </div>
+        </div>
+      </div>
+      <div class="settings-subpanel">
+        <h3>지면 설정</h3>
+        <div class="width-row">
+          <div>
+            <span class="field-label">최대 지면 폭 (px)</span>
+          </div>
+          <input id="widthNumber" type="number" min="320" max="1000" step="10" value="720" aria-label="최대 지면 폭 px">
+        </div>
+
+        <div style="margin-top: 12px;">
+          <span class="field-label" id="alignmentLabel">지면 정렬</span>
+          <div class="alignment-radio" role="radiogroup" aria-labelledby="alignmentLabel">
+            <label><input type="radio" name="outputAlignment" value="left"><span>왼쪽</span></label>
+            <label><input type="radio" name="outputAlignment" value="center" checked><span>가운데</span></label>
+            <label><input type="radio" name="outputAlignment" value="right"><span>오른쪽</span></label>
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+      <h3>글꼴</h3>
+          <div class="font-settings-grid">
+            <div class="font-setting">
+              <label class="field-label" for="titleFontSelect">제목</label>
+              <select id="titleFontSelect">
+                <option value="default" selected>기본</option>
+                <option value="notoSerif">Noto Serif KR</option>
+                <option value="nanumMyeongjo">나눔명조</option>
+                <option value="notoSans">Noto Sans KR</option>
+                <option value="nanumGothic">나눔고딕</option>
+                <option value="mono">모노스페이스</option>
+                <option value="custom">직접 입력</option>
+              </select>
+              <div class="font-custom-row" id="titleFontCustomRow">
+                <input id="titleFontCustom" type="text" placeholder="'Noto Serif KR', 'Nanum Myeongjo', serif">
+              </div>
+            </div>
+
+            <div class="font-setting">
+              <label class="field-label" for="bodyFontSelect">본문</label>
+              <select id="bodyFontSelect">
+                <option value="default" selected>기본</option>
+                <option value="notoSerif">Noto Serif KR</option>
+                <option value="nanumMyeongjo">나눔명조</option>
+                <option value="notoSans">Noto Sans KR</option>
+                <option value="nanumGothic">나눔고딕</option>
+                <option value="mono">모노스페이스</option>
+                <option value="custom">직접 입력</option>
+              </select>
+              <div class="font-custom-row" id="bodyFontCustomRow">
+                <input id="bodyFontCustom" type="text" placeholder="'Noto Serif KR', 'Nanum Myeongjo', serif">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="typography-row">
+              <div>
+                <label class="field-label" for="bodyFontSizeNumber">본문 글자 크기 (px)</label>
+              </div>
+              <input id="bodyFontSizeNumber" type="number" min="12" max="28" step="0.1" value="16" aria-label="본문 글자 크기 px">
+            </div>
+
+            <div class="typography-row">
+              <div>
+                <label class="field-label" for="bodyLineHeightNumber">본문 줄 간격</label>
+              </div>
+              <input id="bodyLineHeightNumber" type="number" min="1.2" max="2.4" step="0.05" value="1.85" aria-label="본문 줄 간격">
+            </div>
+        <div style="margin-top: 14px;">
+          <span class="field-label">본문 타이포그래피</span>
+
+          <div class="typography-settings">
+            <label class="dropcap-row">
+              <input type="checkbox" id="toggleDropCap">
+              <span>첫 문단 드롭캡 (반응형)</span>
+            </label>
+
+            <label class="dropcap-row"><input type="checkbox" id="toggleMiddleDropCap"><span>중분류 아래에도 드롭캡 (본문 드롭캡 ON일 때)</span></label>
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+      <h3>본문 디자인</h3>
+          <div class="render-options">
+            <div class="render-option-row">
+              <label class="render-option"><input type="checkbox" id="toggleDoubleQuote" checked><span>큰따옴표</span></label>
+              <select id="doubleQuoteStyleSelect" aria-label="큰따옴표 스타일">
+                <option value="flat" selected>플랫 스트립</option>
+                <option value="marker">형광펜 스트립</option>
+                <option value="paper">종이 조각</option>
+              </select>
+            </div>
+
+            <div class="render-option-row">
+              <label class="render-option"><input type="checkbox" id="toggleSingleQuote" checked><span>작은따옴표</span></label>
+              <select id="singleQuoteStyleSelect" aria-label="작은따옴표 스타일">
+                <option value="flat" selected>플랫 스트립</option>
+                <option value="marker">형광펜 스트립</option>
+                <option value="paper">종이 조각</option>
+              </select>
+            </div>
+
+            <div class="render-option-row">
+              <label class="render-option"><input type="checkbox" id="toggleBlockQuote" checked><span>인용 블럭 (&gt;)</span></label>
+              <div style="color:#756e68;font-size:.78rem;">좌측 포인트 스타일(C)</div>
+            </div>
+
+            <div class="render-option-row">
+              <label class="render-option"><input type="checkbox" id="toggleUnorderedList" checked><span>순서 없는 리스트</span></label>
+              <div style="color:#756e68;font-size:.78rem;">Markdown 리스트</div>
+            </div>
+
+            <div class="render-option-row">
+              <label class="render-option"><input type="checkbox" id="toggleOrderedList" checked><span>순서 있는 리스트</span></label>
+              <div style="color:#756e68;font-size:.78rem;">Markdown 리스트</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
