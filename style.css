@@ -335,7 +335,6 @@
 
   .panel {
     min-width: 0;
-    background: transparent;
     padding: 10px;
   }
 
@@ -392,7 +391,7 @@
 
   .block {
     border: 1px solid var(--ui-border);
-    border-radius: 10px;
+    border-radius: 4px;
     background: #faf9f7;
     padding: 12px;
   }
